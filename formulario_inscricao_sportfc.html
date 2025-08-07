@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscrição - Projeto Sport.FC</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      padding: 20px;
+    }
+    .container {
+      max-width: 500px;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+      color: #800000;
+    }
+    label {
+      display: block;
+      margin: 15px 0 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 15px;
+      background-color: #800000;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #a00000;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Inscrição - Projeto Sport.FC</h2>
+  <form id="formulario">
+    <label>Nome do Responsável</label>
+    <input type="text" id="responsavel" required>
+
+    <label>Nome do Aluno</label>
+    <input type="text" id="aluno" required>
+
+    <label>Idade do Aluno</label>
+    <input type="number" id="idade" required>
+
+    <label>Categoria</label>
+    <select id="categoria" required>
+      <option value="">Selecione</option>
+      <option value="Sub-05">Sub-05</option>
+      <option value="Sub-15">Sub-15</option>
+      <option value="Adulto">Adulto</option>
+    </select>
+
+    <label>Escola em que estuda</label>
+    <input type="text" id="escola" required>
+
+    <label>Possui CadÚnico?</label>
+    <select id="cadunico" required>
+      <option value="">Selecione</option>
+      <option value="Sim">Sim</option>
+      <option value="Não">Não</option>
+    </select>
+
+    <label>Telefone de Contato</label>
+    <input type="tel" id="telefone" required>
+
+    <label>Observações (opcional)</label>
+    <textarea id="obs" rows="3"></textarea>
+
+    <button type="button" onclick="enviarWhatsApp()">Enviar Inscrição via WhatsApp</button>
+  </form>
+</div>
+
+<script>
+  function enviarWhatsApp() {
+    const responsavel = document.getElementById("responsavel").value;
+    const aluno = document.getElementById("aluno").value;
+    const idade = document.getElementById("idade").value;
+    const categoria = document.getElementById("categoria").value;
+    const escola = document.getElementById("escola").value;
+    const cadunico = document.getElementById("cadunico").value;
+    const telefone = document.getElementById("telefone").value;
+    const obs = document.getElementById("obs").value;
+
+    const mensagem = `Olá, gostaria de fazer a inscrição no Projeto Sport.FC. Aqui estão meus dados:
+*Responsável:* ${responsavel}
+*Nome do aluno:* ${aluno}
+*Idade:* ${idade}
+*Categoria:* ${categoria}
+*Escola:* ${escola}
+*Possui CadÚnico:* ${cadunico}
+*Telefone:* ${telefone}
+*Observações:* ${obs}`;
+
+    const url = `https://wa.me/555996915636?text=${encodeURIComponent(mensagem)}`;
+    window.open(url, '_blank');
+  }
+</script>
+
+</body>
+</html>
